@@ -149,6 +149,7 @@ The desk can live on a machine that is always on, so the phone works while the l
 - The scratch root has the same path on both machines (on the host, a link at the laptop's path). A path in an argument or in a desk file then means the same file on both.
 - A script that changes the desk calls `deskconfig.forward(__file__)` first. On the laptop it runs itself on the host over ssh and pulls the desk folder afterwards. On the host the call does nothing.
 - `desk-sync.py tick` runs from the pane every ten seconds: it pulls the host's desk folder, and once a minute it merges the loop state and pushes the laptop's feeds. `desk-sync.py` lists what belongs to which machine.
+- `sh install-beat.sh` (macOS) starts a launchd job that runs the same tick once a minute, so the host has the laptop's loop state and feeds while no pane is open. `sh install-beat.sh remove` stops it.
 - The loop state has two writers (the agent loop on the laptop, the desk on the host). The sync merges it field by field against the copy of the last sync.
 - `<desk>/.env` holds what belongs to one machine alone: a key, a folder variable.
 - The phone server on the host gets `"gather": "always"` and `"home"` in `mobile/config.json`.
